@@ -1,0 +1,10 @@
+.git
+.gradle
+.idea
+.vscode
+.claude
+build
+graphify-out
+*.md
+.env
+src/dockerTest

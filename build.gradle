@@ -18,11 +18,34 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// Docker tests: start the docker-compose.yml containers. Not part of `build`; run with ./gradlew dockerTest
+sourceSets {
+	dockerTest
+}
+
+configurations {
+	dockerTestImplementation.extendsFrom testImplementation
+	dockerTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+dependencies {
+	dockerTestImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+}
+
+tasks.register('dockerTest', Test) {
+	description = 'Runs the Docker tests against docker-compose.yml.'
+	group = 'verification'
+	testClassesDirs = sourceSets.dockerTest.output.classesDirs
+	classpath = sourceSets.dockerTest.runtimeClasspath
 	useJUnitPlatform()
 }

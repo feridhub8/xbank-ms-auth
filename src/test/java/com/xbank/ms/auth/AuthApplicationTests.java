@@ -1,4 +1,4 @@
-package com.xbank.auth;
+package com.xbank.ms.auth;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

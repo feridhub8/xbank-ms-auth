@@ -1,0 +1,23 @@
+# prod: docker compose up -d --build --wait
+name: xbank
+
+services:
+  ms-auth:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    ports:
+      - "9201:9001"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9001 && printf 'GET /actuator/health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks:
+      - xbank_network
+    restart: unless-stopped
+
+networks:
+  xbank_network:
+    external: true
